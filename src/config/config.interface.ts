@@ -100,10 +100,53 @@ export interface IGlobalConfig {
 }
 
 /**
+ * Configuration for nginx upstream file management.
+ *
+ * Why this exists:
+ *   SailorScaler does NOT proxy HTTP requests itself. Instead it writes
+ *   nginx `upstream {}` config files and reloads nginx to redirect traffic.
+ *   This block tells SailorScaler where to write those files and how to
+ *   trigger a reload.
+ */
+export interface INginxConfig {
+  /**
+   * Directory where nginx include files are stored.
+   * SailorScaler will write one file per scalable service into this directory.
+   * Default: '/etc/nginx/conf.d'
+   */
+  configDir: string;
+
+  /**
+   * Shell command to reload nginx after an upstream config change.
+   * Default: 'sudo nginx -s reload'
+   *
+   * On most Raspberry Pi OS setups you need:
+   *   echo 'sailor-scaler ALL=(ALL) NOPASSWD: /usr/sbin/nginx -s reload' \
+   *     | sudo tee /etc/sudoers.d/sailor-scaler
+   */
+  reloadCommand: string;
+
+  /**
+   * Prefix prepended to generated config filenames.
+   * e.g. prefix 'sailor-' + service 'relayflow' → 'sailor-relayflow.conf'
+   * Default: 'sailor-'
+   */
+  filePrefix: string;
+
+  /**
+   * Port that nginx's health-check endpoint listens on (future use).
+   * SailorScaler can verify nginx reloaded successfully by checking this port.
+   * Default: 80
+   */
+  statusPort: number;
+}
+
+/**
  * Root shape of the parsed config.yaml.
  */
 export interface ISailorScalerConfig {
   global: IGlobalConfig;
+  nginx: INginxConfig;
   nodes: Record<string, INodeConfig>;
   services: Record<string, IServiceConfig>;
 }

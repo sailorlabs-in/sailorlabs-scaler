@@ -7,6 +7,7 @@ import { ConfigFileNotFoundException } from '../common/exceptions/sailor-scaler.
 import { validateSailorScalerConfig } from './config.dto';
 import {
   IGlobalConfig,
+  INginxConfig,
   INodeConfig,
   ISailorScalerConfig,
   IServiceConfig,
@@ -55,7 +56,8 @@ export class ConfigService implements OnModuleInit {
 
     this.logger.log(
       `Configuration loaded. Nodes: [${Object.keys(this.config.nodes).join(', ')}] ` +
-        `| Services: [${Object.keys(this.config.services).join(', ')}]`,
+        `| Services: [${Object.keys(this.config.services).join(', ')}] ` +
+        `| nginx configDir: ${this.config.nginx.configDir}`,
     );
   }
 
@@ -119,6 +121,15 @@ export class ConfigService implements OnModuleInit {
    */
   public getAllServices(): Record<string, IServiceConfig> {
     return this.config.services;
+  }
+
+  /**
+   * Returns the nginx upstream file management configuration.
+   *
+   * @returns `INginxConfig` with configDir, reloadCommand, filePrefix, and statusPort.
+   */
+  public getNginxConfig(): INginxConfig {
+    return this.config.nginx;
   }
 
   /**

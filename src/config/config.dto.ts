@@ -12,6 +12,7 @@
 import { ConfigValidationException } from '../common/exceptions/sailor-scaler.exception';
 import {
   IGlobalConfig,
+  INginxConfig,
   INodeConfig,
   ISailorScalerConfig,
   IServiceConfig,
@@ -24,6 +25,11 @@ const DEFAULT_CPU_SCALE_DOWN_THRESHOLD = 30;
 const DEFAULT_SCALE_UP_SAMPLES = 5;
 const DEFAULT_SCALE_DOWN_SAMPLES = 10;
 const DEFAULT_NODE_WAKE_TIMEOUT_SECONDS = 120;
+
+const DEFAULT_NGINX_CONFIG_DIR = '/etc/nginx/conf.d';
+const DEFAULT_NGINX_RELOAD_COMMAND = 'sudo nginx -s reload';
+const DEFAULT_NGINX_FILE_PREFIX = 'sailor-';
+const DEFAULT_NGINX_STATUS_PORT = 80;
 
 /**
  * Validates and normalises the `global` block from config.yaml.
@@ -160,6 +166,36 @@ export function validateServiceConfig(serviceName: string, raw: unknown): IServi
 }
 
 /**
+ * Validates and normalises the `nginx` block from config.yaml.
+ *
+ * The entire block is optional — all fields fall back to sensible defaults
+ * so users can get started without adding a `nginx:` section at all.
+ *
+ * @param raw - Raw parsed object (may be undefined / partially present).
+ * @returns Validated and defaulted `INginxConfig`.
+ */
+export function validateNginxConfig(raw: unknown): INginxConfig {
+  const n = (raw ?? {}) as Partial<INginxConfig>;
+
+  return {
+    configDir:
+      typeof n.configDir === 'string' && n.configDir.trim() !== ''
+        ? n.configDir.trim()
+        : DEFAULT_NGINX_CONFIG_DIR,
+    reloadCommand:
+      typeof n.reloadCommand === 'string' && n.reloadCommand.trim() !== ''
+        ? n.reloadCommand.trim()
+        : DEFAULT_NGINX_RELOAD_COMMAND,
+    filePrefix:
+      typeof n.filePrefix === 'string' ? n.filePrefix : DEFAULT_NGINX_FILE_PREFIX,
+    statusPort:
+      typeof n.statusPort === 'number' && n.statusPort > 0
+        ? n.statusPort
+        : DEFAULT_NGINX_STATUS_PORT,
+  };
+}
+
+/**
  * Validates the entire parsed config.yaml object.
  *
  * @param raw - Result of `yaml.load(fileContent)`.
@@ -199,6 +235,7 @@ export function validateSailorScalerConfig(raw: unknown): ISailorScalerConfig {
 
   return {
     global: validateGlobalConfig(root['global']),
+    nginx: validateNginxConfig(root['nginx']),
     nodes: validatedNodes,
     services: validatedServices,
   };

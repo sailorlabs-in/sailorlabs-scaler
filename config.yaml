@@ -27,6 +27,28 @@ global:
   nodeWakeTimeoutSeconds: 120
 
 # -----------------------------------------------------------------------
+# nginx integration
+# SailorScaler writes nginx upstream config files and reloads nginx
+# instead of acting as a reverse proxy itself.
+# -----------------------------------------------------------------------
+nginx:
+  # Directory where SailorScaler writes upstream include files.
+  # Requires write permission. Stock Raspberry Pi OS nginx uses this path.
+  configDir: /etc/nginx/conf.d
+
+  # Command to reload nginx after writing a new upstream config.
+  # The process running SailorScaler must be allowed to run this.
+  # Add to sudoers: sailor-scaler ALL=(ALL) NOPASSWD: /usr/sbin/nginx -s reload
+  reloadCommand: 'sudo nginx -s reload'
+
+  # Prefix for generated upstream config filenames.
+  # e.g. 'sailor-' + service 'relayflow' → /etc/nginx/conf.d/sailor-relayflow.conf
+  filePrefix: 'sailor-'
+
+  # nginx HTTP port (used for future status verification)
+  statusPort: 80
+
+# -----------------------------------------------------------------------
 # Nodes
 # -----------------------------------------------------------------------
 nodes:
@@ -38,7 +60,7 @@ nodes:
 
   # Secondary node – Desktop PC – normally off
   desktop:
-    address: 192.168.1.50
+    address: 192.168.1.2
     alwaysOn: false
     wakeable: true
     mac: 'd8:bb:c1:0e:63:a0'
@@ -58,7 +80,7 @@ services:
         host: localhost
         port: 3000
       desktop:
-        host: 192.168.1.50
+        host: 192.168.1.2
         port: 3000
 
   dashboard:
