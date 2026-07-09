@@ -39,9 +39,7 @@ export class SchedulerService implements OnModuleInit {
   public onModuleInit(): void {
     const intervalMs = this.configService.getMetricsIntervalMs();
     this.registerMetricsInterval(intervalMs);
-    this.logger.log(
-      `Scheduler initialised. Metrics collection interval: ${intervalMs}ms`,
-    );
+    this.logger.log(`Scheduler initialised. Metrics collection interval: ${intervalMs}ms`);
   }
 
   /**
@@ -59,9 +57,7 @@ export class SchedulerService implements OnModuleInit {
     }, intervalMs);
 
     this.schedulerRegistry.addInterval(METRICS_INTERVAL_NAME, interval);
-    this.logger.debug(
-      `Registered interval "${METRICS_INTERVAL_NAME}" at ${intervalMs}ms`,
-    );
+    this.logger.debug(`Registered interval "${METRICS_INTERVAL_NAME}" at ${intervalMs}ms`);
   }
 
   /**
@@ -74,8 +70,7 @@ export class SchedulerService implements OnModuleInit {
     try {
       await this.metricsService.collect();
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : String(error);
+      const message = error instanceof Error ? error.message : String(error);
       this.logger.error(
         `Metrics collection cycle failed: ${message}`,
         error instanceof Error ? error.stack : undefined,

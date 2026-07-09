@@ -75,10 +75,7 @@ export class DockerService implements IDockerService {
    * @param daemonAddress - Docker daemon address.
    * @param containerId   - ID of the container to stop.
    */
-  public async stopService(
-    daemonAddress: string,
-    containerId: string,
-  ): Promise<void> {
+  public async stopService(daemonAddress: string, containerId: string): Promise<void> {
     // TODO: Implement container stop/remove logic
     this.logger.debug(
       `[STUB] stopService called for container "${containerId}" on daemon "${daemonAddress}"`,

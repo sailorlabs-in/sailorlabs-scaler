@@ -39,7 +39,7 @@ async function bootstrap(): Promise<void> {
     .setTitle('SailorScaler')
     .setDescription(
       '**SailorScaler** is a lightweight autoscaling reverse proxy for homelabs.\n\n' +
-        'It monitors the Raspberry Pi\'s resource usage and automatically:\n' +
+        "It monitors the Raspberry Pi's resource usage and automatically:\n" +
         '1. Detects high CPU / RAM load\n' +
         '2. Wakes the desktop PC via Wake-on-LAN\n' +
         '3. Routes traffic to the desktop\n' +
@@ -85,22 +85,10 @@ async function bootstrap(): Promise<void> {
   const port = Number(process.env['PORT'] ?? DEFAULT_PORT);
   await app.listen(port);
 
-  Logger.log(
-    `🚢 SailorScaler is running on http://localhost:${port}/api/v1`,
-    'Bootstrap',
-  );
-  Logger.log(
-    `  → Health:  http://localhost:${port}/api/v1/health`,
-    'Bootstrap',
-  );
-  Logger.log(
-    `  → Metrics: http://localhost:${port}/api/v1/metrics`,
-    'Bootstrap',
-  );
-  Logger.log(
-    `  → Swagger: http://localhost:${port}/${SWAGGER_PATH}`,
-    'Bootstrap',
-  );
+  Logger.log(`🚢 SailorScaler is running on http://localhost:${port}/api/v1`, 'Bootstrap');
+  Logger.log(`  → Health:  http://localhost:${port}/api/v1/health`, 'Bootstrap');
+  Logger.log(`  → Metrics: http://localhost:${port}/api/v1/metrics`, 'Bootstrap');
+  Logger.log(`  → Swagger: http://localhost:${port}/${SWAGGER_PATH}`, 'Bootstrap');
 }
 
 void bootstrap();

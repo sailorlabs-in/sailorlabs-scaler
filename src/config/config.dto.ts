@@ -36,14 +36,12 @@ export function validateGlobalConfig(raw: unknown): IGlobalConfig {
 
   return {
     metricsIntervalMs: g.metricsIntervalMs ?? DEFAULT_METRICS_INTERVAL_MS,
-    cpuScaleUpThresholdPercent:
-      g.cpuScaleUpThresholdPercent ?? DEFAULT_CPU_SCALE_UP_THRESHOLD,
+    cpuScaleUpThresholdPercent: g.cpuScaleUpThresholdPercent ?? DEFAULT_CPU_SCALE_UP_THRESHOLD,
     cpuScaleDownThresholdPercent:
       g.cpuScaleDownThresholdPercent ?? DEFAULT_CPU_SCALE_DOWN_THRESHOLD,
     scaleUpSamples: g.scaleUpSamples ?? DEFAULT_SCALE_UP_SAMPLES,
     scaleDownSamples: g.scaleDownSamples ?? DEFAULT_SCALE_DOWN_SAMPLES,
-    nodeWakeTimeoutSeconds:
-      g.nodeWakeTimeoutSeconds ?? DEFAULT_NODE_WAKE_TIMEOUT_SECONDS,
+    nodeWakeTimeoutSeconds: g.nodeWakeTimeoutSeconds ?? DEFAULT_NODE_WAKE_TIMEOUT_SECONDS,
   };
 }
 
@@ -57,9 +55,7 @@ export function validateGlobalConfig(raw: unknown): IGlobalConfig {
  */
 export function validateNodeConfig(nodeId: string, raw: unknown): INodeConfig {
   if (typeof raw !== 'object' || raw === null) {
-    throw new ConfigValidationException(
-      `nodes.${nodeId} must be an object.`,
-    );
+    throw new ConfigValidationException(`nodes.${nodeId} must be an object.`);
   }
 
   const n = raw as Record<string, unknown>;
@@ -72,9 +68,7 @@ export function validateNodeConfig(nodeId: string, raw: unknown): INodeConfig {
 
   const wakeable = Boolean(n['wakeable']);
   if (wakeable && (typeof n['mac'] !== 'string' || n['mac'].trim() === '')) {
-    throw new ConfigValidationException(
-      `nodes.${nodeId}.mac is required when wakeable is true.`,
-    );
+    throw new ConfigValidationException(`nodes.${nodeId}.mac is required when wakeable is true.`);
   }
 
   return {
@@ -83,9 +77,7 @@ export function validateNodeConfig(nodeId: string, raw: unknown): INodeConfig {
     wakeable,
     mac: typeof n['mac'] === 'string' ? n['mac'] : undefined,
     broadcastAddress:
-      typeof n['broadcastAddress'] === 'string'
-        ? n['broadcastAddress']
-        : '255.255.255.255',
+      typeof n['broadcastAddress'] === 'string' ? n['broadcastAddress'] : '255.255.255.255',
   };
 }
 
@@ -135,14 +127,9 @@ export function validateServiceNodeConfig(
  * @returns Validated `IServiceConfig`.
  * @throws ConfigValidationException on missing/invalid fields.
  */
-export function validateServiceConfig(
-  serviceName: string,
-  raw: unknown,
-): IServiceConfig {
+export function validateServiceConfig(serviceName: string, raw: unknown): IServiceConfig {
   if (typeof raw !== 'object' || raw === null) {
-    throw new ConfigValidationException(
-      `services.${serviceName} must be an object.`,
-    );
+    throw new ConfigValidationException(`services.${serviceName} must be an object.`);
   }
 
   const s = raw as Record<string, unknown>;
@@ -157,11 +144,7 @@ export function validateServiceConfig(
   const validatedNodes: Record<string, IServiceNodeConfig> = {};
 
   for (const nodeId of Object.keys(rawNodes)) {
-    validatedNodes[nodeId] = validateServiceNodeConfig(
-      serviceName,
-      nodeId,
-      rawNodes[nodeId],
-    );
+    validatedNodes[nodeId] = validateServiceNodeConfig(serviceName, nodeId, rawNodes[nodeId]);
   }
 
   if (Object.keys(validatedNodes).length === 0) {
@@ -193,9 +176,7 @@ export function validateSailorScalerConfig(raw: unknown): ISailorScalerConfig {
   const root = raw as Record<string, unknown>;
 
   if (typeof root['nodes'] !== 'object' || root['nodes'] === null) {
-    throw new ConfigValidationException(
-      'Top-level "nodes" key is required and must be an object.',
-    );
+    throw new ConfigValidationException('Top-level "nodes" key is required and must be an object.');
   }
 
   if (typeof root['services'] !== 'object' || root['services'] === null) {
@@ -213,10 +194,7 @@ export function validateSailorScalerConfig(raw: unknown): ISailorScalerConfig {
   const rawServices = root['services'] as Record<string, unknown>;
   const validatedServices: Record<string, IServiceConfig> = {};
   for (const serviceName of Object.keys(rawServices)) {
-    validatedServices[serviceName] = validateServiceConfig(
-      serviceName,
-      rawServices[serviceName],
-    );
+    validatedServices[serviceName] = validateServiceConfig(serviceName, rawServices[serviceName]);
   }
 
   return {

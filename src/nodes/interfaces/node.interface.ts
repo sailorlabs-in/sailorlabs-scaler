@@ -9,12 +9,7 @@ import { INodeConfig } from '../../config/config.interface';
  * - `draining` : Traffic is being moved away; node will be shut down soon.
  * - `unknown`  : State has not yet been determined (app just started).
  */
-export type NodeStatus =
-  | 'online'
-  | 'offline'
-  | 'waking'
-  | 'draining'
-  | 'unknown';
+export type NodeStatus = 'online' | 'offline' | 'waking' | 'draining' | 'unknown';
 
 /**
  * Runtime representation of a node, combining config with live state.

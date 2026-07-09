@@ -3,9 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as yaml from 'js-yaml';
 import { LoggerService } from '../common/logger/logger.service';
-import {
-  ConfigFileNotFoundException,
-} from '../common/exceptions/sailor-scaler.exception';
+import { ConfigFileNotFoundException } from '../common/exceptions/sailor-scaler.exception';
 import { validateSailorScalerConfig } from './config.dto';
 import {
   IGlobalConfig,
@@ -42,8 +40,7 @@ export class ConfigService implements OnModuleInit {
    * Throws immediately if the file is missing or validation fails.
    */
   public onModuleInit(): void {
-    const configPath =
-      process.env['SAILOR_SCALER_CONFIG'] ?? DEFAULT_CONFIG_PATH;
+    const configPath = process.env['SAILOR_SCALER_CONFIG'] ?? DEFAULT_CONFIG_PATH;
 
     this.logger.log(`Loading configuration from: ${configPath}`);
 
@@ -82,6 +79,7 @@ export class ConfigService implements OnModuleInit {
     const node = this.config.nodes[nodeId];
     if (!node) {
       // Import lazily to avoid circular dep at module load time
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const { NodeNotFoundException } = require('../common/exceptions/sailor-scaler.exception');
       throw new NodeNotFoundException(nodeId);
     }
@@ -107,6 +105,7 @@ export class ConfigService implements OnModuleInit {
   public getServiceConfig(serviceName: string): IServiceConfig {
     const service = this.config.services[serviceName];
     if (!service) {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const { ServiceNotFoundException } = require('../common/exceptions/sailor-scaler.exception');
       throw new ServiceNotFoundException(serviceName);
     }

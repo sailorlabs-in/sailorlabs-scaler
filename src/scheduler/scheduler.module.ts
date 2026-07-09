@@ -14,11 +14,7 @@ import { LoggerService } from '../common/logger/logger.service';
  *   - `ConfigModule` — provides ConfigService to read the interval duration
  */
 @Module({
-  imports: [
-    ScheduleModule.forRoot(),
-    MetricsModule,
-    ConfigModule,
-  ],
+  imports: [ScheduleModule.forRoot(), MetricsModule, ConfigModule],
   providers: [SchedulerService, LoggerService],
   exports: [SchedulerService],
 })

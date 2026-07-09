@@ -1,11 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { LoggerService } from '../common/logger/logger.service';
 import { ConfigService } from '../config/config.service';
-import {
-  INodeManager,
-  INodeState,
-  NodeStatus,
-} from './interfaces/node.interface';
+import { INodeManager, INodeState, NodeStatus } from './interfaces/node.interface';
 import { NodeNotFoundException } from '../common/exceptions/sailor-scaler.exception';
 
 /**
@@ -109,9 +105,7 @@ export class NodeManager implements INodeManager, OnModuleInit {
       node.wokeAt = new Date();
     }
 
-    this.logger.log(
-      `Node "${nodeId}" status changed: ${previous} → ${status}`,
-    );
+    this.logger.log(`Node "${nodeId}" status changed: ${previous} → ${status}`);
   }
 
   /**
@@ -141,9 +135,8 @@ export class NodeManager implements INodeManager, OnModuleInit {
       }
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const { ConfigValidationException } = require('../common/exceptions/sailor-scaler.exception');
-    throw new ConfigValidationException(
-      'No node with alwaysOn=true found in configuration.',
-    );
+    throw new ConfigValidationException('No node with alwaysOn=true found in configuration.');
   }
 }

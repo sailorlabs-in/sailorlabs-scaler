@@ -1,10 +1,5 @@
 import { Controller, Get, NotFoundException } from '@nestjs/common';
-import {
-  ApiOperation,
-  ApiResponse,
-  ApiTags,
-  ApiNotFoundResponse,
-} from '@nestjs/swagger';
+import { ApiOperation, ApiResponse, ApiTags, ApiNotFoundResponse } from '@nestjs/swagger';
 import { MetricsService } from './metrics.service';
 import { MetricsResponseDto } from './dto/metrics-response.dto';
 

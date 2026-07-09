@@ -1,9 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { LoggerService } from '../common/logger/logger.service';
-import {
-  IProxyService,
-  IServiceRoutingConfig,
-} from './interfaces/proxy.interface';
+import { IProxyService, IServiceRoutingConfig } from './interfaces/proxy.interface';
 
 /**
  * ProxyService manages the HTTP reverse proxy that routes incoming requests
@@ -24,8 +21,7 @@ export class ProxyService implements IProxyService {
    * Tracks current routing configuration per service.
    * Updated by TrafficService when weights change.
    */
-  private readonly routingConfigs: Map<string, IServiceRoutingConfig> =
-    new Map();
+  private readonly routingConfigs: Map<string, IServiceRoutingConfig> = new Map();
 
   constructor(private readonly logger: LoggerService) {
     this.logger.setContext(ProxyService.name);

@@ -61,11 +61,7 @@ export interface ITrafficService {
    * @param stepMs         - Time between each step (milliseconds).
    * @param steps          - Number of steps in the drain sequence.
    */
-  drainTowardsPrimary(
-    serviceName: string,
-    stepMs: number,
-    steps: number,
-  ): Promise<void>;
+  drainTowardsPrimary(serviceName: string, stepMs: number, steps: number): Promise<void>;
 
   /**
    * Returns the current traffic mode for a service.

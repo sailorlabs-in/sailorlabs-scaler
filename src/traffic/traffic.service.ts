@@ -2,10 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { LoggerService } from '../common/logger/logger.service';
 import { ProxyService } from '../proxy/proxy.service';
 import { ConfigService } from '../config/config.service';
-import {
-  ITrafficService,
-  TrafficMode,
-} from './interfaces/traffic.interface';
+import { ITrafficService, TrafficMode } from './interfaces/traffic.interface';
 
 /**
  * TrafficService controls how HTTP traffic is distributed across nodes.

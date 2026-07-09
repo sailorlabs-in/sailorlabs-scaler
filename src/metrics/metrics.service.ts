@@ -51,10 +51,7 @@ export class MetricsService {
         currentLoadSystem: this.round(cpuLoad.currentLoadSystem),
       };
 
-      const usedPercent =
-        memory.total > 0
-          ? this.round((memory.used / memory.total) * 100)
-          : 0;
+      const usedPercent = memory.total > 0 ? this.round((memory.used / memory.total) * 100) : 0;
 
       const memoryMetrics: MemoryMetricsDto = {
         total: memory.total,
@@ -92,8 +89,7 @@ export class MetricsService {
 
       return snapshot;
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : String(error);
+      const message = error instanceof Error ? error.message : String(error);
       this.logger.error(`Failed to collect metrics: ${message}`);
       throw error;
     }

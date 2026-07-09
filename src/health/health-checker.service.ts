@@ -35,10 +35,7 @@ export class HealthCheckerService implements IHealthChecker {
    * @param port    - Port to probe. Defaults to 80.
    * @returns `true` if the node returned a 2xx response, `false` otherwise.
    */
-  public async isNodeHealthy(
-    address: string,
-    port: number = 80,
-  ): Promise<boolean> {
+  public async isNodeHealthy(address: string, port: number = 80): Promise<boolean> {
     // TODO: Implement HTTP health probe
     this.logger.debug(`[STUB] isNodeHealthy called for ${address}:${port}`);
     return Promise.resolve(false);
