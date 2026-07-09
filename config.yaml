@@ -1,0 +1,69 @@
+# SailorScaler Configuration File
+# -----------------------------------------------------------------------
+# This file controls how SailorScaler manages your homelab nodes and
+# which services are eligible for autoscaling.
+# -----------------------------------------------------------------------
+
+# -----------------------------------------------------------------------
+# Global settings
+# -----------------------------------------------------------------------
+global:
+  # How often (ms) metrics are sampled. Default: 1000ms
+  metricsIntervalMs: 1000
+
+  # CPU usage threshold (%) above which scaling is triggered
+  cpuScaleUpThresholdPercent: 75
+
+  # CPU usage threshold (%) below which scale-down is triggered
+  cpuScaleDownThresholdPercent: 30
+
+  # How many consecutive samples must exceed threshold before acting
+  scaleUpSamples: 5
+
+  # How many consecutive samples must be below threshold before scaling down
+  scaleDownSamples: 10
+
+  # Seconds to wait for a woken node to become healthy before aborting
+  nodeWakeTimeoutSeconds: 120
+
+# -----------------------------------------------------------------------
+# Nodes
+# -----------------------------------------------------------------------
+nodes:
+  # Primary node – Raspberry Pi – always online
+  pi:
+    address: localhost
+    alwaysOn: true
+    wakeable: false
+
+  # Secondary node – Desktop PC – normally off
+  desktop:
+    address: 192.168.1.50
+    alwaysOn: false
+    wakeable: true
+    mac: 'd8:bb:c1:0e:63:a0'
+    # Optional: broadcast address for WoL packet (defaults to 255.255.255.255)
+    broadcastAddress: '192.168.1.255'
+
+# -----------------------------------------------------------------------
+# Services
+# Each service maps a logical service name to per-node host/port.
+# scalable: true means SailorScaler is allowed to move this service.
+# -----------------------------------------------------------------------
+services:
+  relayflow:
+    scalable: true
+    nodes:
+      pi:
+        host: localhost
+        port: 3000
+      desktop:
+        host: 192.168.1.50
+        port: 3000
+
+  dashboard:
+    scalable: false
+    nodes:
+      pi:
+        host: localhost
+        port: 4000
